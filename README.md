@@ -61,3 +61,4 @@ npm start
 ## Шрифт
 
 [Alagard-12px-unicode](https://fontstruct.com/fontstructions/show/1035837/alagard_12px_unicode) © iosoftware, 2014. Используется без изменений по лицензии [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Оригинальный [Alagard](https://www.dafont.com/alagard.font) — Hewett Tsoi.
+Версия интерфейса 1.0.0
