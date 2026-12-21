@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111016">
+  <title>emoSerega — каталог игровых миров</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" href="./cover.webp" as="image">
+  <link rel="preload" href="./alagard.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img alt="" src="./mark.svg" width="38" height="38">emoSerega</div>
+    <div class="links">
+      <button id="art" aria-pressed="false" title="Посмотреть фон" aria-label="Посмотреть фон"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <a href="https://emoserega.github.io/game-worlds/" target="_blank" rel="noopener">Документация</a>
+      <button id="switch" hidden><i></i><span id="host"></span> ▾</button>
+    </div>
+  </header>
+  <main>
+    <section id="landing">
+      <div class="intro">
+        <div class="kicker"><b></b> СЕТЕВОЙ ТЕРМИНАЛ &nbsp; / &nbsp; 01</div>
+        <h1>Каталог<br>игровых <br>миров<span>.</span></h1>
+        <form id="connect">
+          <label for="address">Адрес сервера</label>
+          <div class="address"><span aria-hidden="true">⌁</span><input id="address" required maxlength="250" autocomplete="url" spellcheck="false" placeholder="localhost:8000"></div>
+          <p class="hint">Адрес сохранится в этом браузере.</p>
+          <p id="connectionError" role="alert"></p>
+          <button class="primary wide" id="enter">Подключиться <span aria-hidden="true">⟶</span></button>
+          <button type="button" class="wide" id="back" hidden>Вернуться к каталогу</button>
+        </form>
+      </div>
+    </section>
+    <section id="catalog" hidden>
+      <div class="kicker"><b></b> РЕЕСТР &nbsp; / &nbsp; <span id="count"></span></div>
+      <div class="heading"><h1>Игровые миры</h1><button class="primary" id="create">+ Добавить мир</button></div>
+      <div class="controls">
+        <input type="search" id="search" maxlength="80" placeholder="Поиск по названию" aria-label="Поиск по названию">
+        <select id="genre" aria-label="Жанр"><option value="">Все жанры</option></select>
+        <select id="sort" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="name">По алфавиту</option><option value="players">По лимиту игроков</option></select>
+        <button id="refresh" title="Обновить список" aria-label="Обновить список">↻</button>
+      </div>
+      <p role="status" id="notice"></p>
+      <div id="grid"></div>
+      <div id="empty" hidden><h2 id="emptyTitle"></h2><button id="reset">Сбросить фильтры</button></div>
+    </section>
+  </main>
+  <footer><span>emoSerega &nbsp; / &nbsp; 1.0</span><a href="https://github.com/emoSerega/game-worlds" target="_blank" rel="noopener">Сервер на GitHub</a></footer>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="card">
+      <div class="heading"><h2 id="editorTitle"></h2><button type="button" class="close" aria-label="Закрыть">×</button></div>
+      <label>Название<input name="name" maxlength="80" required placeholder="Аркадия"></label>
+      <div class="pair">
+        <label>Жанр<input name="genre" list="genres" maxlength="40" required placeholder="Фэнтези"></label>
+        <datalist id="genres"></datalist>
+        <label>Лимит игроков<input name="max_players" type="number" min="1" max="10000" step="1" value="32" required></label>
+      </div>
+      <label>Описание<textarea name="description" rows="4" maxlength="500" required placeholder="Город над облаками"></textarea></label>
+      <p role="alert" id="formError"></p>
+      <div class="actions"><button type="button" class="close">Отмена</button><button class="primary" id="save">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="title">
+    <div class="heading"><div class="kicker" id="code"></div><button class="close" aria-label="Закрыть">×</button></div>
+    <h2 id="title"></h2>
+    <div id="meta"></div><p id="description"></p>
+    <p id="detailError" role="alert"></p>
+    <div class="actions"><button id="delete" class="danger">Удалить</button><button class="primary" id="edit">Изменить</button></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Удалить мир?</h2>
+    <p id="warning"></p><p role="alert" id="deleteError"></p>
+    <div class="actions"><button class="close">Отмена</button><button class="danger" id="accept">Да, удалить</button></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,237 @@
+:root {
+  color-scheme: dark;
+  --paper: #edeae2;
+  --line: #ded8eb4d;
+  --steel: #c3becb;
+  --glass: rgba(15,13,20,.78);
+  --rust: #ffa08c;
+  --cut: polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--paper);
+  background: #100e15;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+body::before, body::after { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: -2 }
+body::before { background: url(./cover.webp) 44% 50% / cover no-repeat }
+body::after {
+  z-index: -1;
+  background: linear-gradient(90deg, #0c081322 20%, transparent 45%, #0c09138a 64%, #0d0a12d9 100%),
+    linear-gradient(#09061099, transparent 22%, transparent 70%, #090610bb);
+}
+body.online::after { background: linear-gradient(180deg, #0b0810a1, #0a071179 45%, #0b0711a6) }
+header, footer, main { width: min(89%, 1320px); margin-left: auto; margin-right: auto }
+header, footer, .links, .brand, .heading, .cardline, .actions, .kicker, #switch, .address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+header, footer { flex-wrap: wrap }
+header { min-height: 90px; border-bottom: 1px solid var(--line); padding: 15px 0 }
+.brand { font: 800 17px Arial, sans-serif; letter-spacing: .22em; gap: 12px }
+.links { gap: 24px }
+a { color: inherit; text-decoration: none; font-size: 14px }
+a:hover { text-decoration: underline; text-underline-offset: 5px }
+a:focus-visible, button:focus-visible { box-shadow: inset 0 0 0 3px #ebae87; outline: 2px solid #ebae87 }
+footer { border-top: 1px solid var(--line); padding: 20px 0; color: #d3ced8 }
+footer, .kicker, .cardline, #host { font: 12px/1.45 Consolas, monospace; letter-spacing: .09em }
+footer a { font: inherit }
+main { flex: 1; display: grid }
+#landing { display: flex; justify-content: flex-end; align-items: center; padding: 46px 3% 50px 0 }
+.intro { width: min(38%, 430px); min-width: 350px }
+.kicker { justify-content: flex-start; color: #ddd6e2; letter-spacing: .15em; font-weight: bold }
+.kicker b { margin-right: 10px; width: 35px; height: 2px; background: var(--rust) }
+h1, h2, p { margin: 0 }
+h1 {
+  font: 800 clamp(48px, 5.2vw, 84px)/.97 "Arial Narrow", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 22px #0e0a13aa;
+}
+.intro h1 { margin: 24px 0 38px }
+h1 span { color: var(--rust) }
+h2 { font-size: 27px; letter-spacing: -.025em; overflow-wrap: anywhere }
+label { display: grid; min-width: 0; gap: 8px; font-size: 14px; font-weight: 600 }
+input, textarea, select, button {
+  font: 16px/1.4 "Segoe UI", Arial, sans-serif;
+  color: inherit;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 13px 15px;
+  min-width: 0;
+  border-radius: 2px;
+}
+input, textarea, select { width: 100% }
+input:focus, textarea:focus, select:focus, .address:focus-within { outline: 1px solid var(--paper); outline-offset: 1px }
+input::placeholder, textarea::placeholder { color: #aba7b1 }
+textarea { resize: vertical }
+.address { border: 1px solid #ffffff63; padding-left: 16px; background: #111017b8; gap: 0; margin-top: 10px }
+.address span { font-size: 26px; color: var(--steel) }
+.address input { font: 16px/1.6 Consolas, monospace; background: transparent; outline: none; border: 0 }
+button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding-inline: 21px;
+  transition: background .16s, border-color .16s, transform .16s;
+}
+button:hover { background: #36313e; border-color: var(--paper) }
+button:active { transform: translateY(1px) }
+button:disabled, .busy { cursor: progress }
+button:disabled { opacity: .73 }
+.primary {
+  background: linear-gradient(120deg, #f3efe7, #c8c4ce);
+  color: #151219;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  font-size: 13px;
+  font-weight: 750;
+  clip-path: var(--cut);
+}
+.primary:hover { background: #fffaf0 }
+.wide { width: 100%; margin-top: 14px }
+#enter { display: flex; align-items: center; justify-content: space-between; min-height: 56px }
+#enter span { font-size: 24px; line-height: 1 }
+.hint { color: #d3cfda; font-size: 13px; margin: 10px 0 8px }
+#switch { max-width: 300px; padding: 10px 14px; gap: 10px }
+#host { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; letter-spacing: 0 }
+i { width: 7px; height: 7px; border-radius: 50%; background: #bcdfbf; flex-shrink: 0 }
+#catalog { padding: clamp(36px, 8vh, 100px) 0 50px; min-width: 0 }
+#catalog h1 { font-size: clamp(34px, 4vw, 60px) }
+#catalog .heading { margin: 14px 0 32px; flex-wrap: wrap }
+.controls, #grid, .pair { display: grid; gap: 12px }
+.controls { grid-template-columns: 2fr 1fr 1fr 56px }
+.controls > * { background: #121016e8 }
+#refresh, .close[aria-label] { font-size: 24px; padding: 4px 12px }
+#refresh:hover { background: #35313d }
+#notice:not(:empty), [role=alert]:not(:empty) { font-size: 14px; padding: 12px; margin-top: 12px; line-height: 1.5; background: #18151feb }
+.error, [role=alert], .danger { color: #ffb6a4 }
+#grid { grid-template-columns: repeat(auto-fill, minmax(min(310px,100%),1fr)); gap: 18px; margin-top: 24px }
+.world {
+  text-align: left;
+  min-height: 230px;
+  background: linear-gradient(125deg,#221f29bc,#100e15d9);
+  backdrop-filter: blur(7px);
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  gap: 13px;
+  overflow-wrap: anywhere;
+}
+.world:hover { background: #292530ed; transform: translateY(-2px) }
+.world strong { font-size: 25px; letter-spacing: -.025em }
+.cardline { width: 100%; color: var(--steel); gap: 8px; font-weight: 400 }
+.tag { color: var(--paper); text-align: right }
+.cardline:first-child > :first-child { white-space: nowrap; color: var(--rust) }
+.cardline:last-child { padding-top: 15px; border-top: 1px solid var(--line); margin-top: auto }
+.snippet { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 400; color: #d2ced6 }
+#empty { padding: 48px 20px; text-align: center; background: #17141dbd; border: 1px solid var(--line) }
+#empty h2 { margin-bottom: 20px }
+dialog { width: min(500px,92vw); max-height: 92vh; padding: 28px; color: var(--paper); background: #1b1821; border: 1px solid #ffffff52; overflow-wrap: anywhere }
+dialog::backdrop { background: #07040cd1; backdrop-filter: blur(5px) }
+dialog .heading, #detail h2 { margin-bottom: 16px }
+dialog p, #meta { line-height: 1.55; margin: 14px 0; color: #d5cfdb; white-space: pre-wrap }
+#meta { color: var(--rust) }
+.pair { grid-template-columns: 1.3fr 1fr; margin: 15px 0 }
+.actions { margin-top: 23px; flex-wrap: wrap }
+@media (max-width: 930px) {
+  .intro { min-width: 320px }
+  .controls { grid-template-columns: 1fr 1fr 52px }
+  #search { grid-column: 1/-1 }
+  #landing { padding-right: 0 }
+  body::before { background-position: 55% center }
+}
+@media (max-width: 700px) {
+  body::before { background-position: 43% 50% }
+  body::after { background: linear-gradient(#09061196, transparent 25%, #0c091353 41%, #090611ed 76%) }
+  header { min-height: 66px }
+  .links { gap: 7px }
+  .brand { font-size: 14px; gap: 7px }
+  .brand img { width: 30px }
+  #switch { max-width: 46vw }
+  .online header a { display: none }
+  header a { font-size: 13px }
+  #landing { align-items: flex-end; justify-content: center; padding: 33vh 0 24px }
+  .intro { width: 100%; min-width: 0 }
+  .intro h1 { font-size: clamp(36px,9vw,54px); margin: 12px 0 20px }
+  .intro br:nth-of-type(2) { display: none }
+  .kicker, footer { font-size: 10px }
+  dialog { padding: 20px }
+  button { padding-inline: 13px }
+  .controls { gap: 7px }
+  select { padding-inline: 6px; font-size: 14px }
+  .pair { grid-template-columns: 1fr }
+  .cardline { letter-spacing: .03em }
+}
+.brand img { margin-right: 10px }
+.brand, .kicker { gap: 0 }
+.links a::after, footer a::after { content: '↗'; font-family: "DejaVu Sans","Segoe UI Symbol",sans-serif; margin-left: 6px }
+#refresh, .address span, .cardline, #enter span { font-family: "DejaVu Sans","Segoe UI Symbol",sans-serif }
+.world strong, .snippet { margin-bottom: 12px }
+.world strong { margin-top: 12px }
+.world { gap: 0 }
+#art { display: grid; place-items: center; background: #100e1552; padding: 8px; border-radius: 50% }
+#art:hover { background: #100e15d9 }
+.view-art main, .view-art footer, .view-art .brand, .view-art header a, .view-art #switch, .view-art::after { display: none }
+.view-art header { justify-content: flex-end; border: 0 }
+.view-art #art { opacity: .7 }
+.view-art #art:hover { opacity: 1 }
+.links { gap: 0 }
+.links > * + * { margin-left: 18px }
+#host { margin: 0 7px }
+#switch { gap: 0 }
+@media (max-width: 700px) {
+  .links > * + * { margin-left: 9px }
+  .online .links { max-width: 56vw }
+}
+@media (max-width: 380px) {
+  header a { display: none }
+  #catalog h1 { font-size: 30px }
+}
+
+/* Alagard-12px-unicode © iosoftware, 2014. Original Alagard by Hewett Tsoi.
+   https://fontstruct.com/fontstructions/show/1035837 • https://creativecommons.org/licenses/by/3.0/ */
+@font-face {
+  font-family: Alagard;
+  src: url("./alagard.ttf") format("truetype");
+  font-display: swap;
+  font-weight: 400;
+}
+:root { --type: Alagard, "Segoe UI", sans-serif; font-family: var(--type); font-size: 18px }
+.brand, .kicker, footer, .cardline, #host, h1, h2, label, .world strong,
+a, button, .primary, .snippet, input, select, textarea, .address input {
+  font-family: var(--type);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.brand { font-size: 32px; text-transform: none }
+footer, footer a { font-size: 18px }
+.kicker, .cardline, #host { font-size: 16px }
+.kicker { letter-spacing: .05em }
+a, label, button, input, textarea, select, .address input, .primary { font-size: 19px }
+.hint, #notice:not(:empty), [role=alert]:not(:empty), .snippet { font-size: 17px }
+h1 { font-size: clamp(54px, 5.85vw, 86px); line-height: .96 }
+.world strong, h2 { font-size: 30px }
+#catalog h1 { font-size: clamp(36px, 5vw, 68px) }
+#enter { min-height: 57px }
+#host { line-height: 1.3 }
+@media (max-width: 700px) {
+  .brand { font-size: 24px }
+  header a, footer, footer a, .kicker, #host, select { font-size: 15px }
+  .intro h1 { font-size: clamp(34px,9vw,54px) }
+  .primary, button { font-size: 17px }
+  #catalog h1 { font-size: 36px }
+}
+@media (max-width: 430px) {
+  header a { display: none }
+  #catalog h1 { font-size: 32px }
+}
